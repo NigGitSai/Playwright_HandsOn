@@ -3,6 +3,7 @@ import * as dotenv from 'dotenv';
 import path from 'path';
 dotenv.config();
 export default defineConfig({
+  //grepInvert: /@smoke/,
   testDir: './tests',
 
   timeout: 120 * 1000,
@@ -25,7 +26,7 @@ export default defineConfig({
 
     headless: false,
 
-
+    acceptDownloads: true,
     screenshot: 'only-on-failure',
 
     video: 'retain-on-failure',
@@ -42,8 +43,8 @@ export default defineConfig({
   projects: [
     {
       name: 'chrome',
-      use: { ...devices['Desktop Chrome'], channel: 'chrome' },
-
+      use: { ...devices['Desktop Chrome'], channel: 'chrome'},
+      
     },
     {
       name: 'firefox',
