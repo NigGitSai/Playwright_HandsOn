@@ -22,8 +22,11 @@ export default defineConfig({
   ],
 
   use: {
-    baseURL: process.env.BASE_URL,
-
+    //baseURL: process.env.BASE_URL,
+    extraHTTPHeaders: {
+      Accept : 'application/json'
+    },
+    baseURL: 'https://restful-booker.herokuapp.com',
     headless: false,
 
     acceptDownloads: true,
